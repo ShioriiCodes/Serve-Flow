@@ -60,11 +60,11 @@
                         <label for="image" class="block text-sm font-medium text-gray-700">Image</label>
                         @if($menuItem->image)
                             <div class="mt-1 mb-2">
-                                <img src="{{ asset('storage/' . $menuItem->image) }}" alt="{{ $menuItem->name }}" class="h-20 w-20 rounded-lg object-cover">
-                                <p class="mt-1 text-xs text-gray-500">Current image. Upload a new file to replace.</p>
+                                <img src="{{ media_url($menuItem->image) }}?v={{ $menuItem->updated_at->timestamp }}" alt="{{ $menuItem->name }}" class="h-20 w-20 rounded-lg object-cover" onerror="this.onerror=null;this.src='{{ menu_image_placeholder() }}';">
+                                <p class="mt-1 text-xs text-gray-500">Choose a new file below and click Update to replace. Max 2 MB.</p>
                             </div>
                         @endif
-                        <input type="file" name="image" id="image" accept="image/*"
+                        <input type="file" name="image" id="image" accept="image/jpeg,image/png,image/jpg"
                                class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-indigo-700 hover:file:bg-indigo-100 @error('image') border-red-500 @enderror">
                         @error('image')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>

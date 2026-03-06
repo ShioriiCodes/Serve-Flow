@@ -40,7 +40,9 @@ return [
 
         'public' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
+            'root' => env('STORAGE_PUBLIC_ROOT')
+                ? rtrim(env('STORAGE_PUBLIC_ROOT'), '/\\')
+                : storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,
@@ -70,6 +72,11 @@ return [
     | Here you may configure the symbolic links that will be created when the
     | `storage:link` Artisan command is executed. The array keys should be
     | the locations of the links and the values should be their targets.
+    |
+    | On shared hosting (e.g. InfinityFree) symlinks may not be allowed. This
+    | app serves uploads via the /media/... route (StorageController)
+    | so a physical htdocs/storage folder does not cause 403. Ensure
+    | storage/app/public and storage/app/public/menu exist and are writable.
     |
     */
 

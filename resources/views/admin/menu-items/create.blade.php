@@ -57,8 +57,9 @@
 
                     <div>
                         <label for="image" class="block text-sm font-medium text-gray-700">Image</label>
-                        <input type="file" name="image" id="image" accept="image/*"
+                        <input type="file" name="image" id="image" accept="image/jpeg,image/png,image/jpg"
                                class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-indigo-700 hover:file:bg-indigo-100 @error('image') border-red-500 @enderror">
+                        <p class="mt-1 text-xs text-gray-500">Optional. JPG, PNG, max 2 MB. Stored in storage/app/public/menu/.</p>
                         @error('image')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror

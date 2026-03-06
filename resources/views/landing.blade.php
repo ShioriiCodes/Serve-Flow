@@ -54,11 +54,11 @@
                         <p class="mt-6 text-lg leading-relaxed text-gray-600">
                             Allow restaurants to manage menus, receive orders, and run their kitchen efficiently.
                         </p>
-                        <div class="mt-10 flex flex-wrap gap-4">
-                            <a href="{{ route('menu.index') }}" class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-indigo-500/30 transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                        <div class="mt-10 grid max-w-md grid-cols-1 gap-4 sm:grid-cols-2">
+                            <a href="{{ route('menu.index') }}" class="inline-flex w-full items-center justify-center rounded-xl bg-indigo-600 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-indigo-500/30 transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
                                 View Demo
                             </a>
-                            <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-xl border-2 border-gray-300 bg-white px-6 py-3.5 text-base font-semibold text-gray-700 transition hover:border-gray-400 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                            <a href="{{ route('login') }}" class="inline-flex w-full items-center justify-center rounded-xl border-2 border-gray-300 bg-white px-6 py-3.5 text-base font-semibold text-gray-700 transition hover:border-gray-400 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
                                 Admin Login
                             </a>
                         </div>

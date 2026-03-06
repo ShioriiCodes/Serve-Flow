@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'ServeFlow'),
 
     /*
     |--------------------------------------------------------------------------
@@ -53,6 +53,18 @@ return [
     */
 
     'url' => env('APP_URL', 'http://localhost'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Storage / media URL path
+    |--------------------------------------------------------------------------
+    | Path for serving menu images. In production we default to 'getimg'
+    | (URLs like /getimg.php?f=menu/file.jpg) so shared hosts (e.g. InfinityFree)
+    | work without mod_rewrite. Set APP_MEDIA_PATH=media for /media/... locally.
+    */
+    'media_path' => env('APP_MEDIA_PATH', env('APP_ENV') === 'production' ? 'getimg' : 'media'),
+    'media_nocache' => (bool) env('MEDIA_NOCACHE', false),
+    'media_version' => env('MEDIA_VERSION', '1'),
 
     /*
     |--------------------------------------------------------------------------

@@ -35,7 +35,7 @@
                             <tr class="hover:bg-gray-50">
                                 <td class="px-4 py-3 whitespace-nowrap">
                                     @if(!empty($item['image']))
-                                        <img src="{{ asset('storage/' . $item['image']) }}" alt="{{ $item['name'] }}" class="h-12 w-12 rounded-lg object-cover">
+                                        <img src="{{ media_url($item['image']) }}" alt="{{ $item['name'] }}" class="h-12 w-12 rounded-lg object-cover" onerror="this.onerror=null;this.src='{{ menu_image_placeholder() }}';">
                                     @else
                                         <div class="h-12 w-12 rounded-lg bg-gray-200 flex items-center justify-center">
                                             <svg class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

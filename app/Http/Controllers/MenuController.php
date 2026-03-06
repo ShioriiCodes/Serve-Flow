@@ -16,6 +16,8 @@ class MenuController extends Controller
             ->orderBy('name')
             ->get();
 
-        return view('menu.index', compact('categories'));
+        return response()
+            ->view('menu.index', compact('categories'))
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     }
 }

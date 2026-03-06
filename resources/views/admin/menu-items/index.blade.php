@@ -28,7 +28,7 @@
                             <tr class="hover:bg-gray-50">
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     @if($item->image)
-                                        <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->name }}" class="h-10 w-10 rounded-lg object-cover shrink-0">
+                                        <img src="{{ media_url($item->image) }}?v={{ $item->updated_at->timestamp }}" alt="{{ $item->name }}" class="h-10 w-10 rounded-lg object-cover shrink-0" onerror="this.onerror=null;this.src='{{ menu_image_placeholder() }}';">
                                     @else
                                         <div class="h-10 w-10 rounded-lg bg-gray-200 flex items-center justify-center shrink-0">
                                             <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

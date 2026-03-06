@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="referrer" content="no-referrer">
     <title>@yield('title', 'ServeFlow') — {{ config('app.name', 'ServeFlow') }}</title>
     <link rel="icon" type="image/png" href="{{ asset('ServeFlow_2026.png') }}">
     <link rel="preconnect" href="https://fonts.bunny.net">

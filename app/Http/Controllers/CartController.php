@@ -28,10 +28,12 @@ class CartController extends Controller
             $total += (float) $item['price'] * (int) $item['quantity'];
         }
 
-        return view('cart.index', [
-            'cart' => $cart,
-            'total' => $total,
-        ]);
+        return response()
+            ->view('cart.index', [
+                'cart' => $cart,
+                'total' => $total,
+            ])
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     }
 
     /**

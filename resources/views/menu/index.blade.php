@@ -21,7 +21,7 @@
                 @forelse($category->menuItems as $item)
                     <li class="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-5 hover:bg-gray-50/50">
                         @if($item->image)
-                            <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->name }}" class="h-28 w-28 rounded-xl object-cover shrink-0 sm:h-24 sm:w-24">
+                            <img src="{{ media_url($item->image) }}?v={{ $item->updated_at->timestamp }}" alt="{{ $item->name }}" class="h-28 w-28 rounded-xl object-cover shrink-0 sm:h-24 sm:w-24" onerror="this.onerror=null;this.src='{{ menu_image_placeholder() }}';">
                         @else
                             <div class="h-28 w-28 rounded-xl bg-gray-200 flex items-center justify-center shrink-0 sm:h-24 sm:w-24">
                                 <svg class="h-10 w-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">

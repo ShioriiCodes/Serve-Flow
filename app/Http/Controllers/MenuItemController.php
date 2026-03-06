@@ -16,7 +16,9 @@ class MenuItemController extends Controller
     {
         $menuItems = MenuItem::with('category')->latest()->paginate(10);
 
-        return view('admin.menu-items.index', compact('menuItems'));
+        return response()
+            ->view('admin.menu-items.index', compact('menuItems'))
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     }
 
     /**
@@ -31,6 +33,7 @@ class MenuItemController extends Controller
 
     /**
      * Store a newly created resource in storage.
+     * Saves image to storage/app/public/menu/ and stores path (e.g. menu/abc.jpg) in DB.
      */
     public function store(Request $request)
     {
@@ -39,14 +42,27 @@ class MenuItemController extends Controller
             'category_id' => ['required', 'exists:categories,id'],
             'description' => ['nullable', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
-            'image' => ['nullable', 'image', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
             'is_available' => ['boolean'],
         ]);
 
         $validated['is_available'] = $request->boolean('is_available');
 
         if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('menu-items', 'public');
+            $file = $request->file('image');
+            if (! $file->isValid()) {
+                return redirect()->back()->withInput()->withErrors(['image' => 'Invalid image upload. Please try again.']);
+            }
+
+            $disk = Storage::disk('public');
+            $disk->makeDirectory('menu');
+
+            $path = $file->store('menu', 'public');
+            if (! $path || ! $disk->exists($path)) {
+                return redirect()->back()->withInput()->withErrors(['image' => 'Image could not be saved. Ensure storage/app/public is writable.']);
+            }
+
+            $validated['image'] = $path;
         }
 
         MenuItem::create($validated);
@@ -67,6 +83,7 @@ class MenuItemController extends Controller
 
     /**
      * Update the specified resource in storage.
+     * New images go to storage/app/public/menu/; path (e.g. menu/abc.jpg) saved to DB.
      */
     public function update(Request $request, MenuItem $menuItem)
     {
@@ -75,17 +92,31 @@ class MenuItemController extends Controller
             'category_id' => ['required', 'exists:categories,id'],
             'description' => ['nullable', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
-            'image' => ['nullable', 'image', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
             'is_available' => ['boolean'],
         ]);
 
         $validated['is_available'] = $request->boolean('is_available');
 
         if ($request->hasFile('image')) {
-            if ($menuItem->image) {
-                Storage::disk('public')->delete($menuItem->image);
+            $file = $request->file('image');
+            if (! $file->isValid()) {
+                return redirect()->back()->withInput()->withErrors(['image' => 'Invalid image upload. Please try again.']);
             }
-            $validated['image'] = $request->file('image')->store('menu-items', 'public');
+
+            $disk = Storage::disk('public');
+            $disk->makeDirectory('menu');
+
+            $path = $file->store('menu', 'public');
+            if (! $path || ! $disk->exists($path)) {
+                return redirect()->back()->withInput()->withErrors(['image' => 'Image could not be saved. Ensure storage/app/public is writable.']);
+            }
+
+            if ($menuItem->image) {
+                $disk->delete($menuItem->image);
+            }
+
+            $validated['image'] = $path;
         }
 
         $menuItem->update($validated);
